@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+>
+  <defs>
+    <!-- Main purple gradient exactly like UI -->
+    <linearGradient id="pvLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A259FF"/>
+      <stop offset="100%" stop-color="#F538FF"/>
+    </linearGradient>
+
+    <!-- Soft glow -->
+    <filter id="pvGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer diamond -->
+  <rect
+    x="12"
+    y="12"
+    width="40"
+    height="40"
+    rx="10"
+    fill="url(#pvLogoGrad)"
+    transform="rotate(45 32 32)"
+    filter="url(#pvGlow)"
+  />
+
+  <!-- Inner vault outline -->
+  <rect
+    x="22"
+    y="22"
+    width="20"
+    height="20"
+    rx="5"
+    fill="none"
+    stroke="rgba(255,255,255,0.8)"
+    stroke-width="2"
+    transform="rotate(45 32 32)"
+  />
+</svg>
