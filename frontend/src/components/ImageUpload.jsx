@@ -3,6 +3,7 @@ import { Contract } from 'ethers';
 import { motion, AnimatePresence } from 'framer-motion';
 import { uploadToIPFS } from '../utils/ipfs';
 import { CONTRACT_ADDRESS, CONTRACT_ABI } from '../config/contract';
+import { checkAndSwitchNetwork } from '../utils/network';
 
 export default function ImageUpload({ signer, onUploadSuccess }) {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -29,6 +30,18 @@ export default function ImageUpload({ signer, onUploadSuccess }) {
 
     try {
       setIsUploading(true);
+      
+      // Check and switch to Sepolia before upload
+      setUploadStatus('🔄 Checking network...');
+      try {
+        await checkAndSwitchNetwork();
+      } catch (error) {
+        setUploadStatus('');
+        setIsUploading(false);
+        alert('Please switch to Sepolia network in MetaMask to upload images.');
+        return;
+      }
+
       setUploadStatus('⏳ Uploading to IPFS...');
 
       const cid = await uploadToIPFS(selectedFile);
@@ -53,7 +66,14 @@ export default function ImageUpload({ signer, onUploadSuccess }) {
     } catch (error) {
       console.error('Upload error:', error);
       setUploadStatus('❌ Upload failed');
-      alert('Upload failed. Please try again.');
+      
+      if (error.code === 'ACTION_REJECTED') {
+        alert('Transaction cancelled by user.');
+      } else if (error.message.includes('network')) {
+        alert('Network error. Please make sure you are on Sepolia network.');
+      } else {
+        alert('Upload failed. Please try again.');
+      }
     } finally {
       setIsUploading(false);
     }
